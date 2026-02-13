@@ -1,0 +1,73 @@
+.header {
+  width: 100%;
+  background-color: #1c1b38;
+  padding: 10px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  height: 40px;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
+}
+
+.icons {
+  display: flex;
+  gap: 15px;
+}
+
+.icon {
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+}
+
+.icon:first-child {
+  background-color: #ff5d47;
+}
+
+.icon:last-child {
+  background-color: #3b7af9;
+  border: 2px dotted rgba(255, 255, 255, 0.5);
+}
+
+.login-icon {
+  background-color: #2a4cff;
+}
+
+.user-status {
+  display: flex;
+  align-items: center;
+}
+
+.user-greeting {
+  color: white;
+  font-size: 16px;
+  margin-right: 15px;
+  opacity: 0.9;
+}
+
+/* Animation for when logging in/out */
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.user-greeting {
+  animation: slideIn 0.3s ease-out;
+}

@@ -1,0 +1,199 @@
+.topkids {
+  background-color: #2a4cff;
+  padding: 15px;
+  border-radius: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.topkids h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+  text-align: center;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+.table-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modificada para usar 4 columnas: posición, nombre, nivel, tiempo */
+.table-header, .table-row {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 0.8fr 1fr;
+  padding: 8px 5px;
+  font-weight: bold;
+  text-align: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-header {
+  border-bottom: 1px solid white;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: white;
+}
+
+.table-body {
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-right: -5px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.5) transparent;
+}
+
+.table-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.table-body::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.5);
+  border-radius: 5px;
+}
+
+.table-row {
+  font-weight: normal;
+  min-height: 40px;
+  color: white;
+}
+
+/* Alternating row colors */
+.table-row:nth-child(odd) {
+  background-color: rgba(37, 68, 227, 0.7);
+}
+
+/* Position numbers with circles */
+.position-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: white;
+  color: #2a4cff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin: 0 auto;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* First place styling */
+.table-row.first {
+  background-color: #f5d742 !important;
+  color: black;
+  border-radius: 5px;
+  font-weight: bold;
+  min-height: 45px;
+}
+
+.table-row.first .position-circle {
+  background-color: white;
+  color: #f5d742;
+  border: 2px solid #f5d742;
+  width: 32px;
+  height: 32px;
+}
+
+/* Styling for position circles on darker rows */
+.table-row:nth-child(odd) .position-circle {
+  color: #2544e3;
+}
+
+/* Logged user highlight */
+.table-row.logged-user {
+  background-color: #1c35b5 !important;
+  color: white;
+  font-weight: bold;
+}
+
+.nickname {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.time {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+/* Media queries for responsive design */
+@media (max-width: 768px) {
+  .topkids {
+    padding: 12px;
+  }
+  
+  .topkids h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* Mantenemos las 4 columnas en pantallas pequeñas */
+  .table-header, .table-row {
+    grid-template-columns: 0.5fr 1.8fr 0.7fr 1fr;
+    padding: 8px 3px;
+    gap: 5px;
+  }
+  
+  .table-header {
+    font-size: 14px;
+  }
+  
+  .nickname {
+    max-width: 100%;
+  }
+  
+  .position-circle {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  
+  .table-row.first .position-circle {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Para pantallas extremadamente pequeñas */
+@media (max-width: 350px) {
+  .topkids {
+    padding: 8px;
+  }
+  
+  .topkids h2 {
+    font-size: 18px;
+  }
+  
+  /* Reducimos aún más los espacios pero mantenemos las 4 columnas */
+  .table-header, .table-row {
+    grid-template-columns: 0.4fr 1.6fr 0.6fr 0.8fr;
+    font-size: 12px;
+    padding: 6px 2px;
+    gap: 3px;
+  }
+  
+  .position-circle {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  
+  .table-row.first .position-circle {
+    width: 26px;
+    height: 26px;
+  }
+  
+  .time {
+    font-size: 0.8em;
+  }
+}

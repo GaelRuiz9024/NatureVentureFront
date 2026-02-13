@@ -1,0 +1,216 @@
+.weeklysummary {
+  background-color: #f44336;
+  background-image: radial-gradient(circle at bottom right, rgba(255,100,100,0.8) 0%, rgba(244,67,54,1) 70%);
+  padding: 15px;
+  border-radius: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  overflow: visible;
+}
+
+.weeklysummary h2 {
+  margin-bottom: 0;
+  font-size: 22px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.weeklysummary hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  margin: 10px 0 20px 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 30px;
+  overflow: hidden;
+}
+
+.chart-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 30px;
+}
+
+.grid-line {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  padding-top: 20px; /* Espacio para la corona y los valores */
+}
+
+.bar-container {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  justify-content: flex-end; /* <-- Este es el importante */
+  z-index: 2; /* AÑADE ESTO */
+
+}
+
+.bar-value {
+  top: -30px;
+  font-size: 12px;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 2px 6px;
+  opacity: 1; /* <--- aquí ponlo en 1 */
+  transform: translateY(0); /* <--- y aquí quita el desplazamiento */
+  transition: all 0.3s ease;
+  font-weight: bold;
+  align-self: flex-end;
+  z-index: 5; /* <<--- AÑADE ESTO */
+
+}
+
+.bar:hover .bar-value {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fill {
+  background: linear-gradient(to top, rgba(255,255,255,0.8), rgba(255,255,255,0.95));
+  width: 24px;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 5px; /* Altura mínima para barras con valor 0 */
+  
+  overflow: visible; /* CAMBIA ESTO */
+  
+  
+  z-index: 1; /* <<--- ASEGÚRATE que fill esté debajo */
+
+  align-self: flex-end; /* <<--- Esto hace que empiece a crecer desde abajo */
+
+}
+
+.bar-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0));
+  border-radius: 5px 5px 0 0;
+}
+
+.fill.today {
+  width: 30px;
+  background: linear-gradient(to top, #ffe259, #ffffff);
+  box-shadow: 0 0 12px rgba(255, 226, 89, 0.7);
+}
+
+.crown-icon {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.bar:hover .fill {
+  transform: scaleY(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.day-label {
+  font-size: 10px;
+  margin-top: 8px;
+  color: white;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  font-weight: bold;
+}
+
+/* Decorativo elemento de fondo */
+.weeklysummary::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.weeklysummary::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 600px) {
+  .weeklysummary {
+    height: auto;
+    min-height: 30vh;
+  }
+
+  .chart-container {
+    padding-bottom: 40px;
+  }
+
+  .bar-value {
+    font-size: 10px;
+    top: -16px;
+  }
+
+  .fill {
+    width: 20px;
+  }
+
+  .fill.today {
+    width: 24px;
+  }
+
+  .day-label {
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,149 @@
+#root {
+  max-width: 100%;
+  margin: 0;
+  text-align: center;
+  height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1c1c3b;
+  color: white;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center;    
+  width: 100%;
+}
+
+.main-grid {
+  display: flex;
+  flex: 1;
+  padding: 15px 30px;
+  box-sizing: border-box;
+  gap: 20px;
+  overflow: hidden;
+  height: calc(100vh - 60px); /* Subtract header height */
+  width: 90%;
+}
+
+/* Izquierda: TopKids */
+.left-column {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* TopKids ocupa todo el alto del contenedor */
+.left-column > * {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Derecha: User Info y Weekly Summary apilados */
+.right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Cada uno toma la mitad del alto */
+.right-column > * {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Weekly Summary no necesita scroll */
+.weeklysummary {
+  overflow: hidden;
+}
+
+/* Welcome screen styles */
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 60px);
+  text-align: center;
+  padding: 20px;
+}
+
+.welcome-screen h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #ffeb3b, #ff9800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-screen p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.welcome-login-btn {
+  background: linear-gradient(to right, #2a4cff, #3b7af9);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(43, 76, 255, 0.5);
+}
+
+.welcome-login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(43, 76, 255, 0.7);
+}
+@media (max-width: 768px) {
+  body {
+    overflow: auto; /* Permitir scroll en pantallas pequeñas */
+    height: auto;
+  }
+
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+  .main-grid {
+    flex-direction: column;
+    height: auto; /* Altura dinámica */
+    padding: 10px;
+    gap: 20px;
+  }
+
+  .left-column, .right-column {
+    flex: none;
+    width: 100%;
+    min-height: auto;
+  }
+
+  .right-column {
+    flex-direction: column;
+  }
+
+  .right-column > *,
+  .left-column > * {
+    flex: none;
+    height: auto;
+  }
+}
